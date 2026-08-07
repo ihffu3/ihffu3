@@ -45,6 +45,10 @@ A modular image-enlargement pipeline for implementing and evaluating classic int
 
 ## Competitions / Modeling
 
+- **The 21st National Undergraduate Intelligent Vehicle Competition**
+  - Participated in an embedded intelligent vehicle system development team.
+  - Contributed to RT1064-based vehicle integration, UART communication, path planning, PID tuning, and hardware debugging.
+  - Gained experience in MCU development, vision communication, and hardware-software co-design.
 - **2026 MCM Problem B:** Contributed to transport and environmental-impact modeling and paper revisions with Python, SciPy, and LaTeX.
 - **NVQlink Challenge Cup:** Built Python-based financial scenarios, subscription pricing, and sensitivity analyses; outputs were model estimates, not operating results.
 
