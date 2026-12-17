@@ -1,57 +1,46 @@
-# Hi, I'm 祝宇畅
+# Yuchang Zhu · 祝宇畅
 
-I'm a Communication Engineering undergraduate learning through hands-on projects in embedded systems, robotics, computer vision, and signal processing.
+[中文主页](https://github.com/ihffu3/ihffu3/blob/main/README_CN.md)
 
-## Focus
+I study Communication Engineering at Tongji University. I work on **5G private networks, wireless coverage and channel prediction**. I also build embedded systems and software for mobile robots.
 
-- Embedded Systems & Robotics
-- Computer Vision
-- Signal Processing
-- Machine Learning Applications
+## Wireless communications
 
-## Technical Skills
+### [CellOps · 5G SA configuration and recovery](https://github.com/ihffu3/cellops-5g)
 
-- **Programming:** C/C++, Python
-- **Embedded / Hardware:** NXP i.MX RT1064, UART integration, PID tuning, schematic and PCB debugging
-- **Computer Vision & Signal Processing:** OpenCV, NumPy, Pandas, Matplotlib, scikit-image; image interpolation, 2D FFT/IFFT, and frequency-domain filtering
-- **Tools:** Git, Keil MDK, 嘉立创EDA, LaTeX
-- **Hardware Debugging:** Oscilloscope, Multimeter
+I built a desktop tool to coordinate Open5GS and gNB settings. During a controlled restart, the management interface recovered before the N2 connection. The [recovery case study](https://github.com/ihffu3/cellops-5g/blob/main/docs/recovery.md) shows how a new client resumes monitoring without issuing another restart.
 
-## Featured Projects
+During my network engineering internship, I brought up a 5G SA cell with data service and tested IMS voice calls across nine devices.
 
-### [RT1064 Smart Car Path Planning System](https://github.com/ihffu3/rt1064-smart-car-path-planning)
+### [3D wireless coverage planner](https://github.com/ihffu3/wireless-coverage-planner)
 
-An embedded robotics system integrating vision input, task planning, and motor control on the NXP i.MX RT1064 platform.
+With a limit of three base stations and 120 evaluations, the planner increased simulated campus coverage from **45.12% to 79.17%**. Coverage requires both received power and SINR to meet their thresholds. [Run all three synthetic scenarios](https://github.com/ihffu3/wireless-coverage-planner/blob/main/benchmark.py).
 
-- Contributed to three-stage integration across UART coordinate parsing, task-state control, path planning, and PID tuning.
-- Connected the OpenART mini vision workflow with the RT1064 embedded-control pipeline.
-- Evaluated planning on nine custom `12 × 16` maps through host-side offline tests, with millisecond-level recorded planning times.
+![Initial and optimized coverage on the same synthetic campus with three base stations](https://raw.githubusercontent.com/ihffu3/wireless-coverage-planner/main/docs/campus.svg)
 
-### [MySQL Performance Benchmark](https://github.com/ihffu3/mysql-performance-benchmark)
+### [Neural and classical CSI prediction: Accuracy, prediction cost, and downlink performance](https://doi.org/10.1016/j.phycom.2026.103495)
 
-A MySQL 8.4 storage and performance benchmark built around large-scale data generation, query analysis, and index evaluation.
+Yuchang Zhu · *Physical Communication*, 81 (2026), 103495 · [Code and data](https://github.com/ihffu3/Lite-DTCN_Manuscript-data)
 
-- Completed a dataset of approximately 300 million records across 30 relational tables.
-- Used Python-based generation and Batch `INSERT` with 30,000 rows per commit.
-- Compared table scans, indexed queries, and covering-index counts, and corrected a `DECIMAL` precision issue before update testing.
+I compared classical and neural CSI predictors under a common downlink evaluation. With clean channel histories, PC-Wiener achieved lower prediction error than Lite-DTCN in all twelve settings with about one tenth of the prediction MACs. I also checked whether lower error translated into higher downlink spectral efficiency.
 
-### [Image Interpolation Quality Evaluation](https://github.com/ihffu3/image-interpolation-quality-evaluation)
+## Robotics and video
 
-A modular image-enlargement pipeline for implementing and evaluating classic interpolation algorithms.
+| Project | What to explore |
+| --- | --- |
+| [ROS 1 mobile robot](https://github.com/ihffu3/ros-mobile-robot) | I developed the competition system independently. The open-source modules replay sensor outages, clock corrections and recovery checks. [Try the offline demo](https://github.com/ihffu3/ros-mobile-robot/blob/main/demo.py). |
+| [RT1064 smart car](https://github.com/ihffu3/rt1064-smart-car-path-planning) | OpenART vision over UART, path planning, PID control and motor-driver PCB development. The planner was tested offline on nine custom maps. |
+| [Video highlight editing](https://github.com/ihffu3/video-highlight-editing) | Multi-teacher distillation, preference alignment and aspect-aware cropping for a single-GPU editor. |
 
-- Implemented nearest-neighbor, bilinear, and bicubic interpolation directly with Python and NumPy.
-- Built a reproducible pipeline for image processing, metric calculation, CSV output, and visualization.
-- Evaluated output quality with MSE, PSNR, and SSIM; bicubic produced the best overall recorded quality on the included images.
+## Competition results
 
-## Competitions / Modeling
+- **2026** · Global Campus AI Algorithm Elite Competition, video highlight editing · National First Prize, 2nd in the track
+- **2026** · Mathematical Contest in Modeling, Problem B · Finalist
+- **2026** · 21st National Undergraduate Intelligent Vehicle Competition · Third Prize, East China region
+- **2025** · Shuwei Cup mathematical modeling competition · Second Prize
 
-- **The 21st National Undergraduate Intelligent Vehicle Competition**
-  - Participated in an embedded intelligent vehicle system development team.
-  - Contributed to RT1064-based vehicle integration, UART communication, path planning, PID tuning, and hardware debugging.
-  - Gained experience in MCU development, vision communication, and hardware-software co-design.
-- **2026 MCM Problem B:** Contributed to transport and environmental-impact modeling and paper revisions with Python, SciPy, and LaTeX.
-- **NVQlink Challenge Cup:** Built Python-based financial scenarios, subscription pricing, and sensitivity analyses; outputs were model estimates, not operating results.
+## Tools I use
 
-## Contact
-
-- **GitHub:** https://github.com/ihffu3
+- **Radio and signal processing** · Open5GS, 5G SA, IMS, MIMO-OFDM, MATLAB, NumPy, SciPy
+- **Embedded systems** · C/C++, ROS 1, RT1064, UART, PWM, PID, PCB layout and board bring-up
+- **Software** · Python, Qt, FastAPI, TypeScript, React, Three.js, SQL, Git and automated testing

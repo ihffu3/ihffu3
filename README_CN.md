@@ -1,57 +1,46 @@
-# 你好，我是祝宇畅
+# 祝宇畅 · Yuchang Zhu
 
-同济大学通信工程本科生，通过课程与团队项目积累嵌入式开发、视觉处理、信号处理及硬件调试经验。
+[English](https://github.com/ihffu3/ihffu3/blob/main/README.md)
 
-## 方向
+同济大学通信工程本科生，关注 **5G 专网、无线覆盖优化与信道预测**，也做嵌入式开发和机器人软硬件联调。
 
-- 嵌入式系统与机器人
-- 计算机视觉
-- 数字信号处理
-- 机器学习应用
+## 无线通信
 
-## 技术能力
+### [CellOps · 5G 小区自动配置与编排平台](https://github.com/ihffu3/cellops-5g/blob/main/README_CN.md)
 
-- **编程语言：** C/C++、Python
-- **嵌入式 / 硬件：** NXP i.MX RT1064、UART 通信、PID 调参、原理图与 PCB 调试
-- **视觉 / 信号处理：** OpenCV、NumPy、Pandas、Matplotlib、scikit-image；图像插值、2D FFT/IFFT、频域滤波
-- **工具：** Git、Keil MDK、嘉立创EDA、LaTeX
-- **硬件调试：** 示波器、万用表
+独立开发桌面工具，协调 Open5GS 核心网和 gNB 的参数配置。在一次受控重启测试中，基站管理页面先于 N2 连接恢复。[断连恢复案例](https://github.com/ihffu3/cellops-5g/blob/main/docs/recovery.md)展示客户端中断后，如何接续监测、避免重复重启，并分别核验管理面、控制面与终端业务。
 
-## 代表项目
+在 5G 网络工程实习期间，独立搭建了可提供数据业务的 5G SA 小区，完成 9 台终端间的 IMS 语音互通测试。
 
-### [RT1064 智能车路径规划系统](https://github.com/ihffu3/rt1064-smart-car-path-planning)
+### [三维无线网络覆盖仿真与基站部署优化](https://github.com/ihffu3/wireless-coverage-planner/blob/main/README_CN.md)
 
-基于 NXP i.MX RT1064 的嵌入式机器人系统，集成视觉输入、任务规划与电机控制链路。
+在最多 3 个基站、120 次方案评估的约束下，合成校园的覆盖率从 **45.12% 提升至 79.17%**。统计覆盖面积时，接收功率和 SINR 均须达到门限。[复现校园、办公园区和工业园区实验](https://github.com/ihffu3/wireless-coverage-planner/blob/main/benchmark.py)。
 
-- 参与三阶段任务集成，衔接 UART 坐标解析、任务状态控制、路径规划与 PID 调参。
-- 将 OpenART mini 视觉信息流程接入 RT1064 嵌入式控制链路。
-- 使用 9 张自建 `12 × 16` 地图开展主机侧离线测试，记录到毫秒级规划时间。
+![同一合成校园在站址和功率调整前后的覆盖图](https://raw.githubusercontent.com/ihffu3/wireless-coverage-planner/main/docs/campus.svg)
 
-### [MySQL 性能测试](https://github.com/ihffu3/mysql-performance-benchmark)
+### [高速移动场景下的 CSI 预测与下行性能评估](https://doi.org/10.1016/j.phycom.2026.103495)
 
-基于 MySQL 8.4 的大规模数据存储与性能测试项目，覆盖数据生成、查询分析和索引评价。
+独著论文 [Neural and classical CSI prediction: Accuracy, prediction cost, and downlink performance](https://doi.org/10.1016/j.phycom.2026.103495)，发表于 *Physical Communication* 第 81 卷，文章号 103495（2026）。[代码与实验数据](https://github.com/ihffu3/Lite-DTCN_Manuscript-data)
 
-- 完成 30 张关系表、约 3 亿条记录的数据规模测试。
-- 使用 Python 生成数据，通过 Batch `INSERT` 按每批 30,000 行提交。
-- 对比全表扫描、索引查询和覆盖索引计数，并在更新测试前修正 `DECIMAL` 精度问题。
+在历史 CSI 无噪声的 12 组仿真中，PC-Wiener 的预测误差均低于 Lite-DTCN，预测乘加次数约为后者的十分之一。研究进一步通过下行预编码比较，检验预测误差的改善能否转化为频谱效率收益。
 
-### [图像插值与质量评价](https://github.com/ihffu3/image-interpolation-quality-evaluation)
+## 机器人与视频算法
 
-面向图像放大的模块化算法实现与质量评价流程。
+| 项目 | 技术内容 |
+| --- | --- |
+| [ROS 1 无人车](https://github.com/ihffu3/ros-mobile-robot/blob/main/README_CN.md) | 独立完成竞赛系统。开源导航计算与状态监测模块，可[离线回放](https://github.com/ihffu3/ros-mobile-robot/blob/main/demo.py)激光断流、系统校时和数据恢复过程。 |
+| [RT1064 智能车路径规划](https://github.com/ihffu3/rt1064-smart-car-path-planning) | 通过 UART 接入 OpenART 视觉坐标，集成路径规划与 PID 控制，设计和调试电机驱动板，在 9 张自建地图上完成主机离线测试。 |
+| [视频大模型高光剪辑](https://github.com/ihffu3/video-highlight-editing/blob/main/README_CN.md) | 通过多教师蒸馏、偏好对齐与三路画幅裁剪，在单卡上完成高光区间预测和主体裁剪。 |
 
-- 使用 Python 和 NumPy 直接实现最近邻、双线性和双三次插值。
-- 构建图像处理、指标计算、CSV 输出和可视化流程。
-- 使用 MSE、PSNR 和 SSIM 评价输出质量；已有测试图像中双三次插值的综合质量最佳。
+## 竞赛成绩
 
-## 竞赛经历
+- **2026**　全球校园人工智能算法精英大赛 · 视频高光剪辑 · 国赛一等奖，全国第 2 名
+- **2026**　美国大学生数学建模竞赛 · B 题 · Finalist（F 奖）
+- **2026**　第 21 届全国大学生智能汽车竞赛 · 华东赛区省级三等奖
+- **2025**　数维杯数学建模竞赛 · 二等奖
 
-- **第21届全国大学生智能汽车大赛**
-  - 参与基于嵌入式平台的智能车系统开发团队。
-  - 参与 NXP i.MX RT1064 平台车辆系统集成、UART 通信、路径规划、PID 调试及软硬件联调。
-  - 积累 MCU 开发、视觉通信和软硬件协同开发经验。
-- **2026 MCM Problem B：** 参与运输成本/工期模型、环境影响模型及论文修改，使用 Python、SciPy 和 LaTeX。
-- **NVQlink 挑战杯项目：** 使用 Python 完成财务情景、订阅定价与敏感性分析；结果为模型测算，不代表实际经营数据。
+## 技术工具
 
-## 联系方式
-
-- **GitHub：** https://github.com/ihffu3
+- **通信与信号处理**　Open5GS、5G SA、IMS、MIMO-OFDM、MATLAB、NumPy、SciPy
+- **嵌入式与硬件**　C/C++、ROS 1、RT1064、UART、PWM、PID、PCB 设计与板级调试
+- **软件开发**　Python、Qt、FastAPI、TypeScript、React、Three.js、SQL、Git、自动化测试
